@@ -12,6 +12,7 @@
 
 import { useEffect, useRef, type ReactNode } from 'react'
 import { useAuth } from '../auth/useAuth'
+import { buildId } from '../pendo-build.js'
 
 export function PendoBridge({ children }: { children: ReactNode }) {
   const { currentVisitor, currentWorkspace, isAuthenticated } = useAuth()
@@ -23,6 +24,7 @@ export function PendoBridge({ children }: { children: ReactNode }) {
     initializedRef.current = true
 
     pendo.initialize({
+      buildId,
       visitor: { id: '' },
     })
   }, [])
